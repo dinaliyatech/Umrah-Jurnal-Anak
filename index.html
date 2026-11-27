@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Umrah Jurnal Anak — Website Interaktif</title>
+<title>Jurnal Umrah Anak — Website Interaktif</title>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@400;600;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
 <style>
   :root{
@@ -159,13 +159,13 @@
 <!-- ================= HEADER ================= -->
 <header>
   <div class="navwrap">
-    <div class="logo" onclick="showView('beranda')">🕋 Umrah <span>Jurnal Anak</span></div>
+    <div class="logo" onclick="showView('beranda')">🕋 Jurnal <span>Umrah Anak</span></div>
     <button class="burger" onclick="document.querySelector('.menu').classList.toggle('open')">☰</button>
     <nav class="menu">
       <a href="#" onclick="showView('beranda');return false;" data-v="beranda">🏠 Beranda</a>
       <a href="#" onclick="showView('persiapan');return false;" data-v="persiapan">🎒 Persiapan</a>
       <a href="#" onclick="showView('ihram');return false;" data-v="ihram">🤍 Ihram</a>
-      <a href="#" onclick="showView('ritual');return false;" data-v="ritual">🕋 Ritual</a>
+      <a href="#" onclick="showView('ritual');return false;" data-v="ritual">🕋 Tawaf dan Sa'i</a>
       <a href="#" onclick="showView('jurnal');return false;" data-v="jurnal">📝 Jurnal</a>
       <a href="#" onclick="showView('penutup');return false;" data-v="penutup">🏆 Penutup</a>
     </nav>
@@ -177,7 +177,7 @@
   <div class="hero">
     <svg width="70" height="60" style="top:20px; left:6%;" viewBox="0 0 70 60"><path d="M10 40 q20 -35 40 0 z" fill="#ffffff22"/></svg>
     <svg width="70" height="60" style="top:40px; right:8%;" viewBox="0 0 70 60"><path d="M10 40 q20 -35 40 0 z" fill="#ffffff22"/></svg>
-    <h1>Selamat Datang di <b>Umrah Jurnal Anak</b></h1>
+    <h1>Selamat Datang di <b>Jurnal Umrah Anak</b></h1>
     <p>Website interaktif untuk anak usia 7–10 tahun. Temani Rayyan &amp; Alya berpetualang ke Tanah Suci — isi jurnal, centang tracker, dan kumpulkan bintang! ⭐</p>
     <a class="btn" href="#" onclick="showView('persiapan');return false;">🚀 Mulai Petualangan!</a>
   </div>
@@ -189,7 +189,7 @@
       <div class="cards">
         <div class="card" onclick="showView('persiapan')">
           <div class="ico">🎒</div><h3>1. Persiapan</h3>
-          <p>Kenali buku jurnalmu, undangan istimewa, peta perjalanan, dan tas ajaib Rayyan &amp; Alya.</p>
+          <p>Kenali buku jurnalmu, undangan istimewa, peta perjalanan, dan isi tas kamu, Rayyan &amp; Alya.</p>
         </div>
         <div class="card" onclick="showView('ihram')">
           <div class="ico">🤍</div><h3>2. Ihram &amp; Niat</h3>
@@ -308,7 +308,7 @@
       <div class="pagenum">2</div>
       <h1>Dua Kain Putih yang <span class="hl">Istimewa</span></h1>
       <div class="sketchbox green"><h3>🤍 Apa itu ihram?</h3><p>Pakaian khusus saat umrah. Untuk laki-laki: dua lembar kain putih tanpa jahitan. Untuk perempuan: pakaian putih sederhana yang menutup aurat dengan rapi.</p></div>
-      <div class="sketchbox blue"><h3>⏰ Kapan memakainya?</h3><p>Sejak sampai di <b>miqat</b>, batas daerah yang sudah ditentukan. Sebelum melewatinya, kita mandi, memakai wangi-wangian, lalu mengenakan ihram.</p></div>
+      <div class="sketchbox blue"><h3>⏰ Kapan memakainya?</h3><p>Sejak sampai di <b>miqat</b>, batas daerah yang sudah ditentukan. Sebelum melewatinya, kita mandi, berniat Umrah, lalu mengenakan ihram.</p></div>
       <div class="sketchbox orange"><h3>🚫 Apa yang tidak boleh?</h3>
         <label class="chk"><input type="checkbox"><span class="box"></span> Memotong kuku</label>
         <label class="chk"><input type="checkbox"><span class="box"></span> Mencabut rambut</label>
@@ -318,16 +318,16 @@
       </div>
       <div class="sketchbox gold">
         <h3 style="text-align:center;">Niat Umrah</h3>
-        <div class="arab">لَبَّيْكَ اللَّهُمَّ عُمْرَةً</div>
-        <div class="latin">Labbaikallahumma 'umrah</div>
-        <div class="arti">"Aku datang memenuhi panggilan-Mu ya Allah, untuk menunaikan umrah."</div>
+        <div class="arab">نَوَيْتُ الْعُمْرَةَ وَأَحْرَمْتُ بِهَا لِلَّهِ تَعَالَى لَبَّيْكَ اللَّهُمَّ عُمْرَةً</div>
+        <div class="latin">Nawaitul ‘umrata wa aḥramtu bihā lillāhi ta‘ālā, labbaika Allāhumma ‘umratan</div>
+        <div class="arti">"Aku niat melaksanakan umrah dan berihram karena Allah Ta'ala. Aku sambut panggilan-Mu, ya Allah, untuk berumrah."</div>
         <div class="row" style="margin-top:12px;"><div><label>Tanggal</label><input class="fill"></div><div><label>Tempat</label><input class="fill"></div></div>
       </div>
       <div class="sketchbox green">
         <h3 style="text-align:center;">Talbiyah</h3>
-        <div class="arab" style="font-size:23px;">لَبَّيْكَ اللَّهُمَّ لَبَّيْكَ، لَبَّيْكَ لَا شَرِيكَ لَكَ لَبَّيْكَ، إِنَّ الْحَمْدَ وَالنِّعْمَةَ لَكَ وَالْمُلْكَ، لَا شَرِيكَ لَكَ</div>
-        <div class="latin">Labbaika Allahumma labbaika, labbaika laa syariika laka...</div>
-        <p style="text-align:center;"><b>Aku datang ya Allah, aku datang — tiada sekutu bagi-Mu.</b></p>
+        <div class="arab" style="font-size:23px;">لَبَّيْكَ اللَّهُمَّ لَبَّيْكَ، لَبَّيْكَ لَا شَرِيْكَ لَكَ لَبَّيْكَ، إِنَّ الْحَمْدَ وَالنِّعْمَةَ لَكَ وَالْمُلْكَ، لَا شَرِيْكَ لَكَ</div>
+        <div class="latin">Labbaikallaahumma labbaik, labbaika laa syariika laka labbaik. Innal hamda wan-ni'mata laka wal-mulk, laa syariika lak....</div>
+        <p style="text-align:center;"><b>"Aku memenuhi panggilan-Mu ya Allah, aku memenuhi panggilan-Mu. Aku memenuhi panggilan-Mu, tiada sekutu bagi-Mu, aku memenuhi panggilan-Mu. Sesungguhnya segala puji, nikmat, dan segenap kekuasaan adalah milik-Mu. Tiada sekutu bagi-Mu.</b></p>
         <h3 style="margin-top:10px;">⭐ Klik bintang setiap berhasil menghafal!</h3>
         <div class="stars"><span>⭐</span><span>⭐</span><span>⭐</span><span>⭐</span><span>⭐</span></div>
       </div>
@@ -386,11 +386,11 @@
       <h1>Doa <span class="hl">Sepanjang Jalan</span></h1>
       <table>
         <tr><th>Waktu</th><th>Doa</th><th>Arti</th></tr>
-        <tr><td>🚗 Naik kendaraan</td><td>Subhanalladzi sakhkhara lana hadza...</td><td>Maha Suci Allah yang menundukkan kendaraan ini</td></tr>
-        <tr><td>🕌 Masuk masjid</td><td>Allahummaftah li abwaba rahmatik</td><td>Ya Allah, bukakan pintu rahmat-Mu</td></tr>
-        <tr><td>🚪 Keluar masjid</td><td>Allahumma inni as'aluka min fadhlik</td><td>Ya Allah, aku memohon karunia-Mu</td></tr>
-        <tr><td>💧 Minum</td><td>Bismillah → Alhamdulillah</td><td>Dengan nama Allah, segala puji bagi-Nya</td></tr>
-        <tr><td>🌙 Sebelum tidur</td><td>Bismikallahumma amutu wa ahya</td><td>Dengan nama-Mu, aku mati dan hidup</td></tr>
+        <tr><td>🚗 Naik kendaraan</td><td>سُبْحَانَ الَّذِىْ سَخَّرَ لَنَا هَذَا وَمَا كُنَّا لَهُ مُقْرِنِيْنَ وَاِنَّآ اِلَى رَبِّنَا لَمُنْقَلِبُوْنَ...</td><td>Maha Suci Allah yang telah menundukkan semua ini bagi kami, padahal kami sebelumnya tidak mampu menguasainya, dan sesungguhnya kami akan kembali kepada Tuhan kami</td></tr>
+        <tr><td>🕌 Masuk masjid</td><td>اَللّٰهُمَّ افْتَحْ لِيْ اَبْوَابَ رَحْمَتِكَ</td><td>Ya Allah, bukakan pintu rahmat-Mu</td></tr>
+        <tr><td>🚪 Keluar masjid</td><td>اَللّٰهُمَّ إِنِّي أَسْأَلُكَ مِنْ فَضْلِكَ</td><td>Ya Allah, aku memohon karunia-Mu</td></tr>
+        <tr><td>💧 Minum</td><td>Bismillah → اَللّٰهُمَّ بَارِكْ لَنَا فِيْمَا رَزَقْتَنَا وَقِنَا عَذَابَ النَّارِ</td><td>Ya Allah, berkahilah kami dalam rezeki yang telah Engkau berikan kepada kami dan peliharalah kami dari siksa api neraka</td></tr>
+        <tr><td>🌙 Sebelum tidur</td><td>بِسْمِكَ اللّٰهُمَّ اَحْيَا وَاَمُوْتُ</td><td>Dengan nama-Mu ya Allah aku hidup, dan dengan nama-Mu aku mati</td></tr>
       </table>
       <h1 style="margin-top:26px;">Jurnal Harian <span class="hl">Catatan Perjalananku</span></h1>
       <div class="sketchbox">
