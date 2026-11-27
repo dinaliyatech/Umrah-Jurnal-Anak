@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Umrah Jurnal Anak — Website Interaktif</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@400;600;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --hijau:#0F6B4F; --emas:#C9A227; --krem:#FDF8EE; --biru:#8FB8DE;
+    --oranye:#E08A3C; --tinta:#2b2b2b;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Nunito',sans-serif; background:var(--krem); color:var(--tinta);
+    background-image:radial-gradient(#d8d2c0 1px, transparent 1px); background-size:22px 22px;
+  }
+
+  /* ===== HEADER / NAVBAR ===== */
+  header{
+    position:sticky; top:0; z-index:100; background:var(--hijau);
+    border-bottom:3px solid var(--tinta); box-shadow:0 4px 0 rgba(43,43,43,.15);
+  }
+  .navwrap{max-width:1100px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; padding:10px 18px; flex-wrap:wrap; gap:8px;}
+  .logo{font-family:'Baloo 2'; font-weight:800; font-size:22px; color:var(--krem); cursor:pointer; display:flex; align-items:center; gap:8px;}
+  .logo span{color:var(--emas);}
+  nav.menu{display:flex; gap:6px; flex-wrap:wrap;}
+  nav.menu a{
+    font-family:'Baloo 2'; font-weight:700; font-size:14px; text-decoration:none;
+    color:var(--krem); background:rgba(255,255,255,.08); border:2px solid transparent;
+    border-radius:18px 8px 16px 8px; padding:5px 14px; transition:.15s;
+  }
+  nav.menu a:hover, nav.menu a.on{background:var(--emas); color:var(--tinta); border-color:var(--tinta);}
+  .burger{display:none; background:none; border:none; color:var(--krem); font-size:26px; cursor:pointer;}
+
+  /* ===== HERO ===== */
+  .hero{
+    background:linear-gradient(135deg, var(--hijau) 0%, #0a5039 60%, #083f2d 100%);
+    border-bottom:3px solid var(--tinta); padding:50px 18px 60px; text-align:center; position:relative; overflow:hidden;
+  }
+  .hero h1{font-family:'Baloo 2'; font-weight:800; font-size:46px; color:var(--krem);}
+  .hero h1 b{color:var(--emas);}
+  .hero p{color:#d9efe4; font-weight:700; font-size:17px; margin:10px auto 22px; max-width:560px;}
+  .hero .btn{
+    font-family:'Baloo 2'; font-weight:800; font-size:17px; background:var(--oranye); color:#fff;
+    border:3px solid var(--tinta); border-radius:22px 10px 20px 10px; padding:12px 30px; cursor:pointer;
+    box-shadow:4px 4px 0 rgba(0,0,0,.3); text-decoration:none; display:inline-block; transition:.15s;
+  }
+  .hero .btn:hover{transform:translateY(-3px) rotate(-1deg); background:var(--emas); color:var(--tinta);}
+  .hero svg{position:absolute; opacity:.9;}
+
+  /* ===== SECTIONS ===== */
+  .container{max-width:1000px; margin:0 auto; padding:34px 20px;}
+  section.block{padding:46px 0; border-bottom:3px dashed #d8d2c0;}
+  section.block:last-of-type{border-bottom:none;}
+  h2.sec{font-family:'Baloo 2'; font-weight:800; font-size:32px; color:var(--hijau); text-align:center; margin-bottom:8px;}
+  h2.sec b{color:var(--oranye);}
+  .secsub{text-align:center; font-weight:700; color:var(--emas); margin-bottom:26px; font-size:15px; text-transform:uppercase; letter-spacing:1px;}
+
+  /* ===== CARDS ===== */
+  .cards{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:16px;}
+  .card{
+    background:#fff; border:2.5px solid var(--tinta); border-radius:16px 5px 14px 7px;
+    padding:18px; box-shadow:4px 4px 0 rgba(43,43,43,.12); transition:.15s; cursor:pointer;
+  }
+  .card:hover{transform:translateY(-4px) rotate(-.5deg); box-shadow:6px 7px 0 rgba(43,43,43,.18);}
+  .card h3{font-family:'Baloo 2'; color:var(--hijau); font-size:18px; margin-bottom:6px;}
+  .card p{font-size:13.5px; font-weight:600; line-height:1.5;}
+  .card .ico{font-size:34px;}
+
+  /* ===== CONTENT PAGES ===== */
+  .pageview{display:none; animation:pop .3s ease;}
+  .pageview.active{display:block;}
+  @keyframes pop{from{transform:translateY(14px); opacity:0;} to{transform:none; opacity:1;}}
+  .pagecard{
+    background:var(--krem); border:3px solid var(--tinta); border-radius:18px 6px 14px 8px;
+    box-shadow:5px 6px 0 rgba(43,43,43,.18); padding:32px; margin:0 auto; max-width:860px; position:relative;
+  }
+  .pagenum{
+    position:absolute; top:12px; right:16px; font-family:'Baloo 2'; font-weight:800;
+    background:var(--emas); border:2px solid var(--tinta); border-radius:50% 45% 50% 48%;
+    width:44px; height:44px; display:flex; align-items:center; justify-content:center; font-size:17px; transform:rotate(6deg);
+  }
+  h1{font-family:'Baloo 2'; font-weight:800; color:var(--hijau); font-size:32px;}
+  h1 .hl{color:var(--oranye);}
+  p{font-size:15px; line-height:1.65; margin:10px 0;}
+
+  .sketchbox{background:#fff; border:2.5px solid var(--tinta); border-radius:14px 4px 12px 6px; padding:16px 18px; margin:14px 0; box-shadow:3px 3px 0 rgba(43,43,43,.12);}
+  .sketchbox.green{background:#e7f2ec; border-color:var(--hijau);}
+  .sketchbox.gold{background:#fbf3dc; border-color:var(--emas);}
+  .sketchbox.blue{background:#eaf3fb; border-color:var(--biru);}
+  .sketchbox.orange{background:#fdeee0; border-color:var(--oranye);}
+  .sketchbox h3{font-family:'Baloo 2'; color:var(--hijau); font-size:17px; margin-bottom:6px;}
+
+  .fill{display:block; width:100%; border:none; border-bottom:2.5px dashed var(--emas); background:transparent; font-family:'Nunito'; font-size:15px; font-weight:600; padding:6px 4px; margin:6px 0 12px; color:var(--hijau); outline:none;}
+  .fill:focus{border-bottom-color:var(--oranye); background:#fff9ec;}
+  textarea.fill{border:2.5px dashed var(--emas); border-radius:10px; min-height:60px; resize:vertical;}
+  .row{display:flex; gap:14px; flex-wrap:wrap;}
+  .row>div{flex:1; min-width:170px;}
+  label{font-weight:800; font-size:13.5px;}
+
+  .chk{display:flex; align-items:center; gap:10px; margin:8px 0; font-weight:600; font-size:14.5px; cursor:pointer;}
+  .chk input{display:none;}
+  .chk .box{width:26px; height:26px; min-width:26px; border:2.5px solid var(--tinta); border-radius:8px 3px 9px 4px; background:#fff; display:flex; align-items:center; justify-content:center; font-size:16px; transition:.15s;}
+  .chk input:checked + .box{background:var(--hijau); color:#fff; transform:rotate(-4deg);}
+  .chk input:checked + .box::after{content:"✔";}
+
+  .arab{font-family:'Amiri'; font-size:28px; text-align:center; color:var(--hijau); line-height:2; direction:rtl; margin:10px 0;}
+  .latin{text-align:center; font-style:italic; font-weight:700; color:var(--emas); font-size:15px;}
+  .arti{text-align:center; font-weight:600; font-size:14px;}
+
+  .stars span{font-size:30px; cursor:pointer; filter:grayscale(1); transition:.15s; display:inline-block;}
+  .stars span.on{filter:none; transform:scale(1.15) rotate(-8deg);}
+
+  .track{display:flex; gap:10px; flex-wrap:wrap;}
+  .track .t{flex:1; min-width:85px; background:#fff; border:2.5px solid var(--tinta); border-radius:12px 4px 10px 6px; padding:10px; text-align:center; font-family:'Baloo 2'; font-weight:700; font-size:14px; cursor:pointer; transition:.15s;}
+  .track .t.done{background:var(--emas); transform:rotate(-2deg);}
+
+  table{width:100%; border-collapse:collapse; margin:12px 0; background:#fff; font-size:13.5px;}
+  th{background:var(--hijau); color:#fff; font-family:'Baloo 2'; padding:8px; border:2px solid var(--tinta);}
+  td{border:2px solid var(--tinta); padding:8px 10px; font-weight:600;}
+  tr:nth-child(even) td{background:#fbf3dc;}
+
+  .cert{border:5px double var(--emas); border-radius:16px; padding:26px; text-align:center; background:#fffdf5;}
+  .cert h2{font-size:26px; font-family:'Baloo 2'; color:var(--hijau);}
+
+  .note{background:#fff; border-left:6px solid var(--oranye); padding:10px 14px; font-style:italic; font-weight:600; font-size:14px; border-radius:0 12px 12px 0; margin:14px 0;}
+  .who{font-family:'Baloo 2'; color:var(--oranye); font-style:normal;}
+  .fact{background:var(--biru); border:2px solid var(--tinta); border-radius:12px 4px 14px 6px; padding:10px 14px; font-weight:600; font-size:13.5px; margin-top:14px;}
+  .fact::before{content:"💡 Fakta Tanah Suci: "; font-family:'Baloo 2'; color:var(--hijau);}
+
+  /* ===== PAGER ===== */
+  .pager{display:flex; justify-content:space-between; gap:12px; margin-top:22px;}
+  .pager button{
+    font-family:'Baloo 2'; font-weight:800; font-size:15px; background:var(--hijau); color:var(--krem);
+    border:3px solid var(--tinta); border-radius:18px 8px 18px 8px; padding:9px 22px; cursor:pointer;
+    box-shadow:3px 3px 0 rgba(0,0,0,.25); transition:.15s;
+  }
+  .pager button:hover{background:var(--oranye); transform:translateY(-2px);}
+  .pager button:disabled{opacity:.4; cursor:not-allowed;}
+
+  /* ===== FOOTER ===== */
+  footer{background:var(--hijau); border-top:3px solid var(--tinta); color:var(--krem); text-align:center; padding:26px 16px;}
+  footer .big{font-family:'Baloo 2'; font-weight:800; font-size:22px;}
+  footer .big b{color:var(--emas);}
+  footer p{font-size:13px; color:#cfe6db; margin-top:6px;}
+
+  @media(max-width:720px){
+    nav.menu{display:none; width:100%; flex-direction:column;}
+    nav.menu.open{display:flex;}
+    .burger{display:block;}
+    .hero h1{font-size:32px;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= HEADER ================= -->
+<header>
+  <div class="navwrap">
+    <div class="logo" onclick="showView('beranda')">🕋 Umrah <span>Jurnal Anak</span></div>
+    <button class="burger" onclick="document.querySelector('.menu').classList.toggle('open')">☰</button>
+    <nav class="menu">
+      <a href="#" onclick="showView('beranda');return false;" data-v="beranda">🏠 Beranda</a>
+      <a href="#" onclick="showView('persiapan');return false;" data-v="persiapan">🎒 Persiapan</a>
+      <a href="#" onclick="showView('ihram');return false;" data-v="ihram">🤍 Ihram</a>
+      <a href="#" onclick="showView('ritual');return false;" data-v="ritual">🕋 Ritual</a>
+      <a href="#" onclick="showView('jurnal');return false;" data-v="jurnal">📝 Jurnal</a>
+      <a href="#" onclick="showView('penutup');return false;" data-v="penutup">🏆 Penutup</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ================= HERO + MENU BERANDA ================= -->
+<div id="view-beranda" class="view active">
+  <div class="hero">
+    <svg width="70" height="60" style="top:20px; left:6%;" viewBox="0 0 70 60"><path d="M10 40 q20 -35 40 0 z" fill="#ffffff22"/></svg>
+    <svg width="70" height="60" style="top:40px; right:8%;" viewBox="0 0 70 60"><path d="M10 40 q20 -35 40 0 z" fill="#ffffff22"/></svg>
+    <h1>Selamat Datang di <b>Umrah Jurnal Anak</b></h1>
+    <p>Website interaktif untuk anak usia 7–10 tahun. Temani Rayyan &amp; Alya berpetualang ke Tanah Suci — isi jurnal, centang tracker, dan kumpulkan bintang! ⭐</p>
+    <a class="btn" href="#" onclick="showView('persiapan');return false;">🚀 Mulai Petualangan!</a>
+  </div>
+
+  <div class="container">
+    <section class="block">
+      <h2 class="sec">Pilih <b>Bab Petualangan</b></h2>
+      <div class="secsub">Klik kartu untuk membuka halaman</div>
+      <div class="cards">
+        <div class="card" onclick="showView('persiapan')">
+          <div class="ico">🎒</div><h3>1. Persiapan</h3>
+          <p>Kenali buku jurnalmu, undangan istimewa, peta perjalanan, dan tas ajaib Rayyan &amp; Alya.</p>
+        </div>
+        <div class="card" onclick="showView('ihram')">
+          <div class="ico">🤍</div><h3>2. Ihram &amp; Niat</h3>
+          <p>Dua kain putih istimewa, larangan ihram, niat umrah, dan hafalan Talbiyah.</p>
+        </div>
+        <div class="card" onclick="showView('ritual')">
+          <div class="ico">🕋</div><h3>3. Ritual Umrah</h3>
+          <p>Tawaf tujuh putaran, air Zamzam, dan sai di antara bukit Shafa &amp; Marwah.</p>
+        </div>
+        <div class="card" onclick="showView('jurnal')">
+          <div class="ico">📝</div><h3>4. Jurnal Harian</h3>
+          <p>Catat kegiatan, perasaan, dan doa-doa pribadimu setiap hari di Tanah Suci.</p>
+        </div>
+        <div class="card" onclick="showView('penutup')">
+          <div class="ico">🏆</div><h3>5. Sertifikat</h3>
+          <p>Tahallul, sertifikat umrah, daftar doa, dan halaman perpisahan.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" style="text-align:center;">
+      <h2 class="sec">Kenalkan, <b>Rayyan &amp; Alya!</b></h2>
+      <div class="secsub">Pemandu petualanganmu</div>
+      <div style="display:flex; justify-content:center; gap:50px; flex-wrap:wrap;">
+        <div style="text-align:center;">
+          <svg width="130" height="170" viewBox="0 0 130 170">
+            <path d="M40 55 q25 -38 50 0 l3 22 q-28 -12 -56 0 z" fill="#fff" stroke="#2b2b2b" stroke-width="3"/>
+            <circle cx="65" cy="52" r="22" fill="#F5C9A0" stroke="#2b2b2b" stroke-width="3"/>
+            <path d="M43 48 q22 -26 44 0 l0 -8 q-22 -22 -44 0 z" fill="#fff" stroke="#2b2b2b" stroke-width="3"/>
+            <circle cx="57" cy="52" r="3" fill="#5a3a1e"/><circle cx="73" cy="52" r="3" fill="#5a3a1e"/>
+            <path d="M58 63 q7 6 14 0" stroke="#2b2b2b" stroke-width="2.5" fill="none"/>
+            <circle cx="77" cy="60" r="2.5" fill="#e8909a"/>
+            <path d="M45 77 q20 -8 40 0 l8 60 q-28 8 -56 0 z" fill="#8FB8DE" stroke="#2b2b2b" stroke-width="3"/>
+            <circle cx="20" cy="105" r="12" fill="#e75480" stroke="#2b2b2b" stroke-width="2.5"/><rect x="16" y="112" width="8" height="5" fill="#2b2b2b"/>
+            <text x="65" y="158" text-anchor="middle" font-family="Baloo 2" font-weight="800" fill="#8FB8DE" font-size="14">Alya ✿</text>
+          </svg>
+        </div>
+        <div style="text-align:center;">
+          <svg width="130" height="175" viewBox="0 0 130 175">
+            <circle cx="65" cy="42" r="22" fill="#E8A970" stroke="#2b2b2b" stroke-width="3"/>
+            <path d="M45 38 q20 -20 40 0 l0 -6 q-20 -18 -40 0 z" fill="#1d1d1d"/>
+            <ellipse cx="65" cy="18" rx="20" ry="8" fill="#fff" stroke="#2b2b2b" stroke-width="3"/>
+            <circle cx="57" cy="44" r="3.5" fill="#3d2510"/><circle cx="73" cy="44" r="3.5" fill="#3d2510"/>
+            <path d="M56 55 q9 8 18 0" stroke="#2b2b2b" stroke-width="2.5" fill="none"/>
+            <rect x="59" y="48" width="5" height="6" rx="1" fill="#fff" stroke="#2b2b2b" stroke-width="1"/>
+            <path d="M45 64 q20 -6 40 0 l6 58 q-26 8 -52 0 z" fill="#fff" stroke="#2b2b2b" stroke-width="3"/>
+            <path d="M50 64 l-14 28" stroke="#2b2b2b" stroke-width="3"/><path d="M80 64 l16 -20" stroke="#2b2b2b" stroke-width="3"/>
+            <circle cx="100" cy="40" r="7" fill="#E8A970" stroke="#2b2b2b" stroke-width="2.5"/>
+            <rect x="35" y="122" width="14" height="38" fill="#E8A970" stroke="#2b2b2b" stroke-width="2.5"/>
+            <rect x="80" y="122" width="14" height="38" fill="#E8A970" stroke="#2b2b2b" stroke-width="2.5"/>
+            <text x="65" y="172" text-anchor="middle" font-family="Baloo 2" font-weight="800" fill="#E08A3C" font-size="14">Rayyan ★</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<!-- ================= VIEW: PERSIAPAN ================= -->
+<div id="view-persiapan" class="view">
+  <div class="container">
+    <div class="pageview pagecard active">
+      <div class="pagenum">1</div>
+      <h1>Ini Bukuku, <span class="hl">Ini Perjalananku</span></h1>
+      <div class="sketchbox">
+        <label>Namaku</label><input class="fill">
+        <label>Aku dipanggil</label><input class="fill">
+        <div class="row">
+          <div><label>Umurku</label><input class="fill" placeholder="___ tahun"></div>
+          <div><label>Aku berangkat</label><input class="fill" placeholder="__ / __ / ____"></div>
+        </div>
+        <label>Aku ditemani</label><input class="fill">
+        <label>Aku bercita-cita</label><input class="fill">
+      </div>
+      <div class="sketchbox green">
+        <h3>🌟 Undangan Istimewa</h3>
+        <p>Rayyan dan Alya mendapat kabar bahwa mereka akan ikut ayah dan ibu ke Tanah Suci. Bukan jalan-jalan biasa — mereka akan mengunjungi rumah Allah yang paling tua di dunia. Kalian adalah anak-anak yang dipilih! 🌟</p>
+        <h3 style="margin-top:10px;">Aku ikut Umrah karena...</h3>
+        <input class="fill"><input class="fill">
+      </div>
+      <h1 style="margin-top:26px;">Dari Rumah <span class="hl">Sampai Ka'bah</span></h1>
+      <p>Klik setiap kartu setelah kamu melewatinya! ✅</p>
+      <div id="peta" style="display:flex; flex-direction:column; gap:6px; max-width:440px; margin:14px auto;"></div>
+      <h1 style="margin-top:26px;">Tas Ajaib <span class="hl">Rayyan dan Alya</span></h1>
+      <div class="row">
+        <div class="sketchbox orange" style="margin:0; flex:1;">
+          <label class="chk"><input type="checkbox"><span class="box"></span> Buku jurnal ini</label>
+          <label class="chk"><input type="checkbox"><span class="box"></span> Pensil warna</label>
+          <label class="chk"><input type="checkbox"><span class="box"></span> Botol minum kosong</label>
+          <label class="chk"><input type="checkbox"><span class="box"></span> Peci / hijab cadangan</label>
+          <label class="chk"><input type="checkbox"><span class="box"></span> Sandal yang nyaman</label>
+          <label class="chk"><input type="checkbox"><span class="box"></span> Obat pribadi</label>
+        </div>
+        <div class="sketchbox blue" style="margin:0; flex:1;">
+          <label class="chk"><input type="checkbox"><span class="box"></span> Tisu basah</label>
+          <label class="chk"><input type="checkbox"><span class="box"></span> Buku doa kecil</label>
+          <label class="chk"><input type="checkbox"><span class="box"></span> Tas kecil untuk sandal</label>
+          <label class="chk"><input type="checkbox"><span class="box"></span> Sikat gigi</label>
+          <label class="chk"><input type="checkbox"><span class="box"></span> Jaket tipis &amp; topi</label>
+          <label class="chk"><input type="checkbox"><span class="box"></span> Camilan</label>
+        </div>
+      </div>
+      <div class="fact">Perjalanan udara dari Jakarta ke Jeddah sekitar 9 jam — hampir satu malam tidur penuh! 😴✈️</div>
+      <div class="pager">
+        <button disabled>⬅ Sebelumnya</button>
+        <button onclick="showView('ihram')">Lanjut: Ihram ➡</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= VIEW: IHRAM ================= -->
+<div id="view-ihram" class="view">
+  <div class="container">
+    <div class="pageview pagecard active">
+      <div class="pagenum">2</div>
+      <h1>Dua Kain Putih yang <span class="hl">Istimewa</span></h1>
+      <div class="sketchbox green"><h3>🤍 Apa itu ihram?</h3><p>Pakaian khusus saat umrah. Untuk laki-laki: dua lembar kain putih tanpa jahitan. Untuk perempuan: pakaian putih sederhana yang menutup aurat dengan rapi.</p></div>
+      <div class="sketchbox blue"><h3>⏰ Kapan memakainya?</h3><p>Sejak sampai di <b>miqat</b>, batas daerah yang sudah ditentukan. Sebelum melewatinya, kita mandi, memakai wangi-wangian, lalu mengenakan ihram.</p></div>
+      <div class="sketchbox orange"><h3>🚫 Apa yang tidak boleh?</h3>
+        <label class="chk"><input type="checkbox"><span class="box"></span> Memotong kuku</label>
+        <label class="chk"><input type="checkbox"><span class="box"></span> Mencabut rambut</label>
+        <label class="chk"><input type="checkbox"><span class="box"></span> Pakai wangi-wangian setelah ihram</label>
+        <label class="chk"><input type="checkbox"><span class="box"></span> Berburu / menyakiti hewan</label>
+        <label class="chk"><input type="checkbox"><span class="box"></span> Bertengkar / berkata kotor</label>
+      </div>
+      <div class="sketchbox gold">
+        <h3 style="text-align:center;">Niat Umrah</h3>
+        <div class="arab">لَبَّيْكَ اللَّهُمَّ عُمْرَةً</div>
+        <div class="latin">Labbaikallahumma 'umrah</div>
+        <div class="arti">"Aku datang memenuhi panggilan-Mu ya Allah, untuk menunaikan umrah."</div>
+        <div class="row" style="margin-top:12px;"><div><label>Tanggal</label><input class="fill"></div><div><label>Tempat</label><input class="fill"></div></div>
+      </div>
+      <div class="sketchbox green">
+        <h3 style="text-align:center;">Talbiyah</h3>
+        <div class="arab" style="font-size:23px;">لَبَّيْكَ اللَّهُمَّ لَبَّيْكَ، لَبَّيْكَ لَا شَرِيكَ لَكَ لَبَّيْكَ، إِنَّ الْحَمْدَ وَالنِّعْمَةَ لَكَ وَالْمُلْكَ، لَا شَرِيكَ لَكَ</div>
+        <div class="latin">Labbaika Allahumma labbaika, labbaika laa syariika laka...</div>
+        <p style="text-align:center;"><b>Aku datang ya Allah, aku datang — tiada sekutu bagi-Mu.</b></p>
+        <h3 style="margin-top:10px;">⭐ Klik bintang setiap berhasil menghafal!</h3>
+        <div class="stars"><span>⭐</span><span>⭐</span><span>⭐</span><span>⭐</span><span>⭐</span></div>
+      </div>
+      <div class="fact">Saat ihram, semua orang memakai pakaian yang sama. Raja dan anak-anak terlihat sama di hadapan Allah.</div>
+      <div class="pager">
+        <button onclick="showView('persiapan')">⬅ Persiapan</button>
+        <button onclick="showView('ritual')">Lanjut: Ritual ➡</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= VIEW: RITUAL ================= -->
+<div id="view-ritual" class="view">
+  <div class="container">
+    <div class="pageview pagecard active">
+      <div class="pagenum">3</div>
+      <h1>Tujuh Putaran <span class="hl">Mengelilingi Ka'bah</span></h1>
+      <div style="text-align:center;">
+        <svg width="210" height="210" viewBox="0 0 230 230">
+          <rect x="85" y="85" width="60" height="60" fill="#1d1d1d" stroke="#2b2b2b" stroke-width="3"/>
+          <rect x="85" y="85" width="60" height="16" fill="#C9A227" stroke="#2b2b2b" stroke-width="2"/>
+          <circle cx="115" cy="115" r="88" fill="none" stroke="#E08A3C" stroke-width="3" stroke-dasharray="9 7"/>
+          <circle cx="115" cy="27" r="11" fill="#C9A227" stroke="#2b2b2b" stroke-width="2.5"/>
+          <text x="115" y="31" text-anchor="middle" font-size="10" font-weight="800">1</text>
+          <path d="M168 45 l6 10 -11 1 z" fill="#0F6B4F"/>
+        </svg>
+      </div>
+      <div class="sketchbox green"><h3>📌 Aturan Tawaf:</h3><p>1️⃣ Mulai di garis <b>Hajar Aswad</b> · 2️⃣ Ka'bah di sisi <b>kiri</b> · 3️⃣ Berjalan <b>berlawanan</b> arah jarum jam · 4️⃣ Tujuh putaran penuh.</p></div>
+      <h2 class="sec" style="font-size:22px;">🔄 Tawaf Tracker — klik tiap putaran!</h2>
+      <div class="track" id="tawafTrack"></div>
+      <h1 style="margin-top:26px;">Air Zamzam: <span class="hl">Tidak Pernah Habis</span></h1>
+      <div class="sketchbox blue"><p>Di dekat Ka'bah ada air Zamzam, mata air yang ada sejak zaman Nabi Ismail. Ribuan tahun berlalu, airnya tetap ada. Alya meminumnya pelan-pelan sambil berdoa. 💧</p></div>
+      <div class="sketchbox">
+        <label>Aku minum Zamzam pertama kali pada</label><input class="fill">
+        <label>Aku berdoa tentang</label><textarea class="fill"></textarea>
+      </div>
+      <h1 style="margin-top:26px;">Sai: Berlari Kecil di Antara <span class="hl">Dua Bukit</span></h1>
+      <div class="sketchbox green"><h3>📖 Kisah Siti Hajar</h3><p>Siti Hajar berlari mencari air untuk bayinya, dari Shafa ke Marwah tujuh kali. Saat itulah air Zamzam muncul. Sai adalah mengenang perjuangan seorang ibu. ❤️</p></div>
+      <h2 class="sec" style="font-size:22px;">👣 Sai Tracker — klik tiap perjalanan!</h2>
+      <div class="track" id="saiTrack"></div>
+      <div class="fact">Tujuh putaran tawaf ≈ 1 km. Tujuh kali sai ≈ lebih dari 3 km! 💪</div>
+      <div class="pager">
+        <button onclick="showView('ihram')">⬅ Ihram</button>
+        <button onclick="showView('jurnal')">Lanjut: Jurnal ➡</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= VIEW: JURNAL ================= -->
+<div id="view-jurnal" class="view">
+  <div class="container">
+    <div class="pageview pagecard active">
+      <div class="pagenum">4</div>
+      <h1>Doa <span class="hl">Sepanjang Jalan</span></h1>
+      <table>
+        <tr><th>Waktu</th><th>Doa</th><th>Arti</th></tr>
+        <tr><td>🚗 Naik kendaraan</td><td>Subhanalladzi sakhkhara lana hadza...</td><td>Maha Suci Allah yang menundukkan kendaraan ini</td></tr>
+        <tr><td>🕌 Masuk masjid</td><td>Allahummaftah li abwaba rahmatik</td><td>Ya Allah, bukakan pintu rahmat-Mu</td></tr>
+        <tr><td>🚪 Keluar masjid</td><td>Allahumma inni as'aluka min fadhlik</td><td>Ya Allah, aku memohon karunia-Mu</td></tr>
+        <tr><td>💧 Minum</td><td>Bismillah → Alhamdulillah</td><td>Dengan nama Allah, segala puji bagi-Nya</td></tr>
+        <tr><td>🌙 Sebelum tidur</td><td>Bismikallahumma amutu wa ahya</td><td>Dengan nama-Mu, aku mati dan hidup</td></tr>
+      </table>
+      <h1 style="margin-top:26px;">Jurnal Harian <span class="hl">Catatan Perjalananku</span></h1>
+      <div class="sketchbox">
+        <div class="row"><div><label>Hari ke-</label><input class="fill"></div><div><label>Tanggal</label><input class="fill"></div><div><label>Kota</label><input class="fill"></div></div>
+        <label>Kegiatan hari ini</label><input class="fill" placeholder="1. ..."><input class="fill" placeholder="2. ...">
+        <label>Perasaanku hari ini</label>
+        <div class="row" style="font-weight:700;">
+          <label class="chk"><input type="checkbox"><span class="box"></span> 😊 Senang</label>
+          <label class="chk"><input type="checkbox"><span class="box"></span> 😫 Lelah</label>
+          <label class="chk"><input type="checkbox"><span class="box"></span> 🤩 Kagum</label>
+          <label class="chk"><input type="checkbox"><span class="box"></span> 🥹 Haru</label>
+        </div>
+        <label>Satu hal yang membuatku takjub</label><textarea class="fill"></textarea>
+        <label>Aku belajar bahwa</label><input class="fill">
+      </div>
+      <h1 style="margin-top:26px;">Daftar <span class="hl">Permintaanku kepada Allah</span></h1>
+      <div class="sketchbox gold">
+        <label>1. Untuk diriku sendiri</label><input class="fill">
+        <label>2. Untuk ayah dan ibu</label><input class="fill">
+        <label>3. Untuk saudara-saudaraku</label><input class="fill">
+        <label>4. Untuk seluruh umat Muslim</label><input class="fill">
+      </div>
+      <div class="note"><span class="who">Catatan Alya:</span> "Doa anak itu didengar. Jangan malu meminta apa saja kepada Allah."</div>
+      <div class="pager">
+        <button onclick="showView('ritual')">⬅ Ritual</button>
+        <button onclick="showView('penutup')">Lanjut: Penutup ➡</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= VIEW: PENUTUP ================= -->
+<div id="view-penutup" class="view">
+  <div class="container">
+    <div class="pageview pagecard active">
+      <div class="pagenum">5</div>
+      <h1>Alhamdulillah, <span class="hl">Aku Berhasil!</span></h1>
+      <div class="sketchbox gold">
+        <h3>✂️ Tahallul — Tanda Selesai</h3>
+        <p>Setelah tawaf dan sai, tibalah tahallul. Laki-laki mencukur rambut, perempuan memotong ujung rambut sepanjang ujung jari.</p>
+        <label>Aku tahallul pada</label><input class="fill">
+      </div>
+      <div class="cert">
+        <div style="font-size:52px;">🏆</div>
+        <h2>SERTIFIKAT UMRAH</h2>
+        <p style="font-family:'Baloo 2'; font-size:20px; color:var(--emas);">SELAMAT!</p>
+        <label style="display:block;">Nama:</label><input class="fill" style="text-align:center;">
+        <p>telah menyelesaikan perjalanan Umrah dengan penuh semangat pada:</p>
+        <div class="row"><div><label>Tanggal</label><input class="fill"></div><div><label>Jam</label><input class="fill"></div></div>
+      </div>
+      <h1 style="margin-top:26px;">Membawa Sesuatu yang <span class="hl">Berbeda</span></h1>
+      <div class="sketchbox blue"><p>Rayyan dan Alya di dalam bus, menatap ke belakang melalui jendela. Alya memeluk jurnalnya di dada. 🚌💛</p></div>
+      <div class="sketchbox">
+        <label>Yang aku bawa pulang (bukan barang)</label><textarea class="fill"></textarea>
+        <label>Yang aku janjikan pada diriku</label><input class="fill">
+      </div>
+      <div class="note"><span class="who">Catatan Alya:</span> "Aku menangis. Bukan sedih, tapi tidak mau pulang."</div>
+      <div class="pager">
+        <button onclick="showView('jurnal')">⬅ Jurnal</button>
+        <button onclick="showView('beranda')">🏠 Kembali ke Beranda</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="big">🕋 Umrah <b>Jurnal Anak</b></div>
+  <p>Website edukasi interaktif untuk anak usia 7–10 tahun · Gaya Urban Sketch · Rayyan &amp; Alya</p>
+  <p>✨ Semoga Allah mengundangmu ke Tanah Suci. Aamiin. 🤲</p>
+</footer>
+
+<script>
+  /* ===== NAVIGASI ANTAR VIEW ===== */
+  function showView(name){
+    document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+    document.getElementById('view-'+name).classList.add('active');
+    document.querySelectorAll('nav.menu a').forEach(a=>a.classList.toggle('on', a.dataset.v===name));
+    document.querySelector('.menu').classList.remove('open');
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+
+  /* ===== PETA PERJALANAN ===== */
+  const stops=[["1. Rumah","🏠"],["2. Bandara","✈️"],["3. Di udara","☁️"],["4. Kota Jeddah","🌊"],["5. Bus ke Makkah","🚌"],["6. Miqat","🪧"],["7. Masjidil Haram","🕌"],["8. Ka'bah","🕋"]];
+  const peta=document.getElementById('peta');
+  stops.forEach(([label,ico])=>{
+    const d=document.createElement('div');
+    d.style.cssText="display:flex;align-items:center;gap:12px;background:#fff;border:2.5px solid #2b2b2b;border-radius:12px 4px 12px 6px;padding:8px 14px;cursor:pointer;font-weight:800;font-family:'Baloo 2';box-shadow:3px 3px 0 rgba(0,0,0,.1);transition:.15s;";
+    d.innerHTML=`<span style="font-size:22px;">${ico}</span><span style="flex:1;">${label}</span><span class="mark" style="width:26px;height:26px;border-radius:50%;border:2.5px dashed #C9A227;display:flex;align-items:center;justify-content:center;font-size:14px;"></span>`;
+    d.onclick=()=>{
+      const m=d.querySelector('.mark');
+      m.style.cssText="width:26px;height:26px;border-radius:50%;background:#0F6B4F;border:2.5px solid #2b2b2b;color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;";
+      m.textContent="✓"; d.style.background="#e7f2ec";
+    };
+    peta.appendChild(d);
+  });
+
+  /* ===== TRACKER TAWAF & SAI ===== */
+  function makeTrack(id,n,label){
+    const el=document.getElementById(id);
+    for(let i=1;i<=n;i++){
+      const t=document.createElement('div');
+      t.className='t'; t.textContent=label+' '+i;
+      t.onclick=()=>t.classList.toggle('done');
+      el.appendChild(t);
+    }
+  }
+  makeTrack('tawafTrack',7,'🔄 Putaran');
+  makeTrack('saiTrack',7,'👣 Perjalanan');
+
+  /* ===== BINTANG TALBIYAH ===== */
+  document.querySelectorAll('.stars span').forEach(s=>{
+    s.onclick=()=>s.classList.toggle('on');
+  });
+</script>
+</body>
+</html>
