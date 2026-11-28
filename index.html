@@ -191,6 +191,7 @@
       <a href="#" data-v="nabawi" onclick="go('nabawi');return false;">🕌 Nabawi</a>
       <a href="#" data-v="jurnal" onclick="go('jurnal');return false;">📝 Jurnal</a>
       <a href="#" data-v="kuis" onclick="go('kuis');return false;">🧠 Kuis</a>
+      <a href="#" data-v="funfact" onclick="go('funfact');return false;">💡 Funfact</a>
       <a href="#" data-v="penutup" onclick="go('penutup');return false;">🏆 Penutup</a>
     </nav>
   </div>
@@ -215,8 +216,24 @@
       <div class="card" onclick="go('nabawi')"><div class="ico">🕌</div><h3>Masjid Nabawi</h3><p>Sejarah masjid Nabi ﷺ di Madinah.</p></div>
       <div class="card" onclick="go('jurnal')"><div class="ico">📝</div><h3>Jurnal &amp; Doa</h3><p>Doa sepanjang jalan, jurnal harian, daftar doa.</p></div>
       <div class="card" onclick="go('kuis')"><div class="ico">🧠</div><h3>Kuis &amp; Game</h3><p>Uji ilmumu &amp; main game ingatan!</p></div>
+      <div class="card" onclick="go('funfact')"><div class="ico">💡</div><h3>Funfact</h3><p>Kumpulan fakta unik &amp; menarik seputar Tanah Suci.</p></div>
       <div class="card" onclick="go('penutup')"><div class="ico">🏆</div><h3>Penutup</h3><p>Tahallul, sertifikat, perpisahan, cetak.</p></div>
     </div>
+
+    <div class="sketchbox gold" style="margin-top:22px; text-align:center;">
+      <h3>🖼️ Teman Perjalananku</h3>
+      <div class="row" style="justify-content:center;">
+        <div style="flex:0 1 180px;">
+          <img src="images/rayyan.png" alt="Rayyan" style="width:100%;border-radius:14px;border:2.5px solid #2b2b2b;"
+               onerror="this.parentNode.style.display='none'">
+        </div>
+        <div style="flex:0 1 180px;">
+          <img src="images/alya.png" alt="Alya" style="width:100%;border-radius:14px;border:2.5px solid #2b2b2b;"
+               onerror="this.parentNode.style.display='none'">
+        </div>
+      </div>
+    </div>
+
     <div class="sketchbox gold" style="margin-top:22px; text-align:center;">
       <h3>✅ Progres Jurnalmu</h3>
       <p style="font-family:'Baloo 2'; font-size:26px; color:var(--hijau);" id="progressText">0%</p>
@@ -545,6 +562,41 @@
       <div class="fact">Bermain sambil belajar membuat ingatan lebih kuat! 💪</div>
       <div class="pager">
         <button onclick="go('jurnal')">⬅ Jurnal</button>
+        <button onclick="go('funfact')">Lanjut: Funfact ➡</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ FUNFACT ============ -->
+<div id="view-funfact" class="view">
+  <div class="container">
+    <div class="pagecard">
+      <div class="tape"></div><div class="pagenum">💡</div>
+      <h1>Kumpulan <span class="hl">Funfact Islami</span></h1>
+      <p>Tahukah kamu? Klik kartu untuk membuka fakta! 🎴</p>
+      <div id="factGrid" class="cards" style="margin-top:14px;"></div>
+
+      <h1 style="margin-top:26px;">Sejarah Mini: <span class="hl">Kisah Ka'bah</span></h1>
+      <div class="sketchbox green">
+        <h3>🕋 Dibangun oleh Nabi Ibrahim</h3>
+        <p>Ka'bah pertama kali dibangun oleh Nabi Ibrahim dan putranya, Nabi Ismail, ribuan tahun lalu. Dindingnya ditinggikan hingga Ka'bah bisa berdiri. Kain penutupnya disebut <b>kiswah</b>, diganti setiap tahun menjelang haji.</p>
+      </div>
+      <div class="sketchbox blue">
+        <h3>🐦 Burung Penghalau</h3>
+        <p>Dalam Surah Al-Fil, Allah mengisahkan pasukan bergajah yang hendak merusak Ka'bah. Allah mengirimkan burung-burung yang menjatuhkan batu kecil, dan pasukan itu hancur. Maka tampillah surah Al-Fil (Fil = gajah). 🐘</p>
+      </div>
+      <div class="sketchbox gold">
+        <h3>🧭 Kiblat Seluruh Dunia</h3>
+        <p>Lebih dari 1,9 miliar Muslim di seluruh dunia salat menghadap arah Ka'bah, meskipun mereka berada di negara yang berbeda-beda. Ini menjadikan Ka'bah titik yang paling banyak "dihadapi" oleh manusia setiap hari! 🌍</p>
+      </div>
+      <div class="sketchbox orange">
+        <h3>💧 Zamzam 4.000+ Tahun</h3>
+        <p>Mata air Zamzam mengalir sejak zaman Nabi Ismail (sekitar 4.000 tahun lalu) dan tidak pernah kering hingga kini, meskipun jutaan jamaah meminumnya setiap tahunnya.</p>
+      </div>
+      <div class="fact">Banyak sekali hal menakjubkan di Tanah Suci, ya? Tuliskan yang paling kamu sukai di halaman Jurnalmu! ✍️</div>
+      <div class="pager">
+        <button onclick="go('kuis')">⬅ Kuis</button>
         <button onclick="go('penutup')">Lanjut: Penutup ➡</button>
       </div>
     </div>
@@ -587,7 +639,7 @@
         <button class="btn" style="background:#b0413e;" onclick="hapusData()">🗑️ Hapus Semua Data</button>
       </div>
       <div class="pager">
-        <button onclick="go('kuis')">⬅ Kuis</button>
+        <button onclick="go('funfact')">⬅ Funfact</button>
         <button onclick="go('beranda')">🏠 Beranda</button>
       </div>
     </div>
@@ -748,97 +800,4 @@ function renderKuis(){
       ${s.o.map((o,j)=>`<button class="opt" data-q="${i}" data-o="${j}">${o}</button>`).join('')}
     </div>`).join('');
   quizArea.querySelectorAll('.opt').forEach(b=>{
-    if(data['q'+b.dataset.q]==b.dataset.o) b.style.background="#fbf3dc";
-    b.onclick=()=>{ data['q'+b.dataset.q]=b.dataset.o; simpan();
-      b.parentElement.querySelectorAll('.opt').forEach(x=>x.style.background='');
-      b.style.background="#fbf3dc"; };
-  });
-}
-function jawabSemua(){
-  let benar=0, terjawab=0;
-  quizArea.querySelectorAll('.quizq').forEach((div,i)=>{
-    const jawab=data['q'+i];
-    div.querySelectorAll('.opt').forEach((b,j)=>{
-      b.classList.remove('benar','salah');
-      if(j===soal[i].a) b.classList.add('benar');
-      if(jawab==j && j!==soal[i].a) b.classList.add('salah');
-    });
-    if(jawab!==undefined){ terjawab++; if(jawab==soal[i].a) benar++; }
-  });
-  const box=document.getElementById('skorBox');
-  box.style.display='block';
-  if(terjawab<soal.length){
-    box.innerHTML=`⏳ Masih ada ${soal.length-terjawab} soal belum dijawab!`;
-  }else{
-    data.skorKuis=benar; simpan();
-    const pesan= benar>=9?"🏆 LUAR BIASA! Kamu ahli Umrah! 🌟" :
-                 benar>=6?"🎉 Bagus sekali! Terus belajar ya! ✨" :
-                 "💪 Semangat! Baca lagi materinya lalu coba lagi!";
-    box.innerHTML=`Skormu: ${benar} / ${soal.length}<br><span style="font-size:15px;">${pesan}</span>`;
-  }
-}
-function resetKuis(){
-  soal.forEach((s,i)=>delete data['q'+i]); simpan(); renderKuis();
-  document.getElementById('skorBox').style.display='none';
-}
-if(data.skorKuis!==undefined){
-  renderKuis(); jawabSemua();
-}else renderKuis();
-
-/* ============================================================
-   GAME MEMORY
-============================================================ */
-const icons=["🕋","✈️","🕌","💧","⭐","🐪","🤲","📖"];
-let buka=[], cocok=0, langkah=0;
-function initMemory(){
-  buka=[]; cocok=0; langkah=0;
-  const kartu=[...icons,...icons].sort(()=>Math.random()-0.5);
-  const grid=document.getElementById('memGrid');
-  grid.innerHTML=kartu.map((ic,i)=>`<div class="memcard tutup" data-ic="${ic}" data-i="${i}"><span>${ic}</span></div>`).join('');
-  document.getElementById('memInfo').textContent=`Pasangan ketemu: 0/8 · Langkah: 0`;
-  grid.querySelectorAll('.memcard').forEach(c=>{
-    c.onclick=()=>{
-      if(buka.length>=2 || c.classList.contains('sama') || buka.includes(c)) return;
-      c.classList.remove('tutup'); buka.push(c);
-      if(buka.length===2){
-        langkah++;
-        const [a,b]=buka;
-        if(a.dataset.ic===b.dataset.ic){
-          a.classList.add('sama'); b.classList.add('sama'); cocok++;
-          buka=[];
-          if(cocok===8) document.getElementById('memInfo').textContent=`🎉 Selesai dalam ${langkah} langkah! Hebat!`;
-        }else{
-          setTimeout(()=>{ a.classList.add('tutup'); b.classList.add('tutup'); buka=[]; },700);
-        }
-        document.getElementById('memInfo').textContent=`Pasangan ketemu: ${cocok}/8 · Langkah: ${langkah}`;
-      }
-    };
-  });
-}
-initMemory();
-
-/* ============================================================
-   PROGRESS
-============================================================ */
-function updateProgress(){
-  const total=60; let isi=0;
-  for(const k in data){ if(data[k]===true || (typeof data[k]==='string' && data[k].trim())) isi++; }
-  const pct=Math.min(100, Math.round(isi/total*100));
-  document.getElementById('progressBar').style.width=pct+'%';
-  document.getElementById('progressText').textContent=pct+'%';
-}
-updateProgress();
-
-/* ============================================================
-   HAPUS DATA
-============================================================ */
-function hapusData(){
-  if(confirm("Yakin menghapus semua data jurnal? Data tidak bisa dikembalikan!")){
-    localStorage.removeItem(KEY);
-    location.reload();
-  }
-}
-</script>
-</body>
-</html>
-
+    if(data['q
