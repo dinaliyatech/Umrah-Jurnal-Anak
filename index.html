@@ -834,4 +834,11 @@ updateProgress();
 ============================================================ */
 function hapusData(){
   if(confirm("Yakin menghapus semua data jurnal? Data tidak bisa dikembalikan!")){
-    localStorage.removeItem
+    localStorage.removeItem(KEY);
+    location.reload();
+  }
+}
+</script>
+</body>
+</html>
+
